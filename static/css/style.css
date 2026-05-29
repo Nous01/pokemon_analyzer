@@ -1,0 +1,260 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+}
+.container {
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+h1 {
+    text-align: center;
+    margin-bottom: 28px;
+    font-size: 26px;
+    color: #1a1a1a;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.search-box {
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.input-wrap { position: relative; }
+#pokeInput {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 2px solid #e4e7ed;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+#pokeInput:focus { border-color: #409eff; }
+.suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #e4e7ed;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    max-height: 260px;
+    overflow-y: auto;
+    z-index: 100;
+    display: none;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+.suggestion-item {
+    padding: 10px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.suggestion-item:hover { background: #f5f7fa; }
+.suggestion-item .cn { font-weight: 600; color: #1a1a1a; }
+.suggestion-item .en { font-size: 12px; color: #909399; }
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+}
+.format-toggle { display: flex; gap: 8px; }
+.format-toggle button {
+    padding: 6px 18px;
+    border: 1px solid #dcdfe6;
+    background: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #606266;
+    transition: all 0.2s;
+}
+.format-toggle button.active {
+    background: #409eff;
+    color: #fff;
+    border-color: #409eff;
+}
+#analyzeBtn {
+    padding: 10px 32px;
+    background: #409eff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+#analyzeBtn:hover { background: #66b1ff; }
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #909399;
+    font-size: 15px;
+}
+.result { margin-top: 24px; }
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+.card-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    padding-left: 10px;
+    border-left: 4px solid #409eff;
+    color: #1a1a1a;
+}
+.info-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.info-header h2 {
+    font-size: 22px;
+    color: #1a1a1a;
+}
+.info-header .types { display: flex; gap: 8px; }
+.type-tag {
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+.type-normal { background: #A8A878; }
+.type-fire { background: #F08030; }
+.type-water { background: #6890F0; }
+.type-electric { background: #F8D030; color: #333; text-shadow: none; }
+.type-grass { background: #78C850; }
+.type-ice { background: #98D8D8; color: #333; text-shadow: none; }
+.type-fighting { background: #C03028; }
+.type-poison { background: #A040A0; }
+.type-ground { background: #E0C068; color: #333; text-shadow: none; }
+.type-flying { background: #A890F0; }
+.type-psychic { background: #F85888; }
+.type-bug { background: #A8B820; }
+.type-rock { background: #B8A038; }
+.type-ghost { background: #705898; }
+.type-dragon { background: #7038F8; }
+.type-dark { background: #705848; }
+.type-steel { background: #B8B8D0; color: #333; text-shadow: none; }
+.type-fairy { background: #EE99AC; }
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+.stat-item {
+    background: #f5f7fa;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+}
+.stat-name { font-size: 13px; color: #606266; margin-bottom: 4px; }
+.stat-value { font-size: 20px; font-weight: 700; color: #1a1a1a; }
+.stat-bar {
+    height: 6px;
+    background: #e4e7ed;
+    border-radius: 3px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+.stat-bar-inner {
+    height: 100%;
+    border-radius: 3px;
+    background: #409eff;
+    transition: width 0.5s ease;
+}
+.total-stats {
+    margin-top: 14px;
+    text-align: right;
+    font-size: 14px;
+    color: #606266;
+    font-weight: 600;
+}
+.type-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.badge {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+.badge-weak { background: #fde2e2; color: #c45656; }
+.badge-resist { background: #d1f5e0; color: #27ae60; }
+.badge-immune { background: #e9e9eb; color: #909399; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 14px;
+}
+th, td {
+    padding: 10px 10px;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+}
+th {
+    background: #f5f7fa;
+    font-weight: 600;
+    color: #606266;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+td { color: #333; vertical-align: top; }
+tr:hover td { background: #fafafa; }
+.move-category {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.cat-先制控场 { background: #fdf6ec; color: #e6a23c; }
+.cat-先制 { background: #fdf6ec; color: #e6a23c; }
+.cat-辅助轮转 { background: #ecf5ff; color: #409eff; }
+.cat-双打核心 { background: #f0f9eb; color: #67c23a; }
+.cat-异常干扰 { background: #f5f0ff; color: #9254de; }
+.cat-干扰 { background: #f4f4f5; color: #606266; }
+.cat-强化 { background: #fff5e6; color: #ff9c6e; }
+.cat-回复 { background: #e6fffb; color: #13c2c2; }
+.cat-本系输出 { background: #fff1f0; color: #f5222d; }
+.cat-高威力 { background: #f0f5ff; color: #2f54eb; }
+.reason-text { color: #606266; font-size: 13px; line-height: 1.5; }
+.team-suggestion {
+    padding: 12px 14px;
+    background: #f5f7fa;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+}
+.team-suggestion strong { color: #c45656; }
+.hidden { display: none !important; }
+@media (max-width: 600px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .controls { flex-direction: column; gap: 12px; align-items: stretch; }
+    #analyzeBtn { width: 100%; }
+}

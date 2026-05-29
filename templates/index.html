@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宝可梦对战分析系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>宝可梦对战分析系统</h1>
+        <div class="search-box">
+            <div class="input-wrap">
+                <input type="text" id="pokeInput" placeholder="输入宝可梦名称（如：炽焰咆哮虎 / incineroar）" autocomplete="off">
+                <div id="suggestions" class="suggestions"></div>
+            </div>
+            <div class="controls">
+                <div class="format-toggle">
+                    <button class="active" data-format="doubles">双打</button>
+                    <button data-format="singles">单打</button>
+                </div>
+                <button id="analyzeBtn">分析</button>
+            </div>
+        </div>
+        <div id="loading" class="loading hidden">分析中...</div>
+        <div id="result" class="result hidden"></div>
+    </div>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
